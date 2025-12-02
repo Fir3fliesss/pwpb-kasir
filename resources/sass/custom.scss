@@ -1,0 +1,235 @@
+@use 'sass:color';
+
+// Minimalist Monochrome Theme for Kasir App
+$primary-color: #212529; // Dark/Black
+$secondary-color: #6c757d; // Gray
+$success-color: #212529; // Keeping it monochrome, maybe distinguish with border or subtle variation
+$warning-color: #495057;
+$danger-color: #343a40;
+$light-color: #f8f9fa;
+$border-color: #dee2e6;
+
+body {
+    background-color: #f5f5f5;
+    color: #333;
+    font-family: 'Inter', 'Nunito', sans-serif;
+    min-height: 100vh;
+}
+
+// Custom card styles - Minimalist
+.card {
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    box-shadow: none; // Remove heavy shadow
+    background: white;
+    transition: all 0.2s ease;
+    
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        border-color: color.adjust($border-color, $lightness: -10%);
+    }
+}
+
+// Custom button styles - Minimalist
+.btn {
+    border-radius: 6px; // Less rounded
+    padding: 8px 20px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    
+    &:hover {
+        transform: none; // Remove lift effect
+        box-shadow: none;
+    }
+}
+
+.btn-primary {
+    background-color: $primary-color;
+    border-color: $primary-color;
+    color: white;
+    
+    &:hover {
+        background-color: color.adjust($primary-color, $lightness: 10%);
+        border-color: color.adjust($primary-color, $lightness: 10%);
+    }
+}
+
+.btn-outline-primary {
+    color: $primary-color;
+    border-color: $primary-color;
+    background: transparent;
+    
+    &:hover {
+        background-color: $primary-color;
+        color: white;
+    }
+}
+
+.btn-success, .btn-warning, .btn-danger {
+    background-color: white;
+    color: $primary-color;
+    border: 1px solid $border-color;
+    
+    &:hover {
+        background-color: $light-color;
+        border-color: color.adjust($border-color, $lightness: -20%);
+        color: black;
+    }
+}
+
+// Login specific styles
+.login-container {
+    background: white;
+    border-radius: 8px;
+    padding: 40px;
+    border: 1px solid $border-color;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    
+    .logo-section {
+        text-align: center;
+        margin-bottom: 30px;
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background-color: $primary-color;
+            border-radius: 12px; // Squircle
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+            color: white;
+        }
+        
+        h3 {
+            font-weight: 700;
+            color: $primary-color;
+        }
+    }
+}
+
+// Widget styles for dashboard - Minimalist
+.widget-card {
+    background: white;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    padding: 25px;
+    text-align: left; // Align left for cleaner look
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+    
+    &:hover {
+        border-color: $primary-color;
+    }
+    
+    // Remove colored backgrounds, use border accents or simple icons
+    &.widget-primary, &.widget-success, &.widget-warning, &.widget-danger {
+        background: white;
+        color: $primary-color;
+    }
+    
+    .widget-icon {
+        font-size: 24px;
+        margin-bottom: 15px;
+        opacity: 1;
+        color: $primary-color;
+        background: $light-color;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        position: static; // Reset absolute
+    }
+    
+    .widget-value {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        color: $primary-color;
+    }
+    
+    .widget-label {
+        font-size: 14px;
+        color: $secondary-color;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+}
+
+// Navbar customization
+.navbar {
+    background: white !important;
+    border-bottom: 1px solid $border-color;
+    box-shadow: none; // Remove shadow
+    border-radius: 0; // Reset radius
+    
+    .navbar-brand {
+        font-weight: 800;
+        color: $primary-color !important;
+        letter-spacing: -0.5px;
+    }
+    
+    .btn {
+        border-radius: 6px;
+        margin: 0 2px;
+    }
+}
+
+// Table styles
+.table-card {
+    .card-header {
+        background: white;
+        color: $primary-color;
+        border-bottom: 1px solid $border-color;
+        padding: 15px 20px;
+        
+        h5 {
+            font-weight: 600;
+        }
+    }
+    
+    .table {
+        margin-bottom: 0;
+        
+        thead th {
+            background-color: $light-color;
+            border-bottom: 2px solid $border-color;
+            color: $secondary-color;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+        
+        tbody td {
+            vertical-align: middle;
+            border-bottom: 1px solid $border-color;
+        }
+    }
+}
+
+// Form styling
+.form-control {
+    border-radius: 6px;
+    border: 1px solid $border-color;
+    padding: 10px 15px;
+    background-color: $light-color;
+    
+    &:focus {
+        background-color: white;
+        border-color: $primary-color;
+        box-shadow: none; // Minimal focus
+    }
+}
+
+// Alert styling
+.alert {
+    border-radius: 6px;
+    border: 1px solid transparent;
+}
